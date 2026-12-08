@@ -27,3 +27,6 @@ write memory
 ! show ip interface brief
 ! show ip route
 ! show ip dhcp binding
+!
+! Optional hardening (not in the submitted lab): keep DHCP from leasing the router's own IP
+! ip dhcp excluded-address 192.168.10.254   (run before the pool is created)
