@@ -1,0 +1,32 @@
+! Central Router (Cisco 1841) - Cyvero Practical Networking Task
+enable
+configure terminal
+!
+! Step 1: Routing (interfaces / default gateways)
+interface fa0/0
+ description Office Network 192.168.10.0/24
+ ip address 192.168.10.254 255.255.255.0
+ no shutdown
+ exit
+interface fa0/1
+ description Server Network 192.168.20.0/24
+ ip address 192.168.20.254 255.255.255.0
+ no shutdown
+ exit
+!
+! Step 2: DHCP for the Office Network
+ip dhcp pool LAN-192-168-10-0
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.254
+ dns-server 192.168.20.10
+ exit
+end
+write memory
+!
+! Verification
+! show ip interface brief
+! show ip route
+! show ip dhcp binding
+!
+! Optional hardening (not in the submitted lab): keep DHCP from leasing the router's own IP
+! ip dhcp excluded-address 192.168.10.254   (run before the pool is created)

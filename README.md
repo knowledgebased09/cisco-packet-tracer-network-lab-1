@@ -12,7 +12,7 @@ A two-network lab built in Cisco Packet Tracer as part of the **Cyvero Cyber Sec
 
 ## What this lab demonstrates
 
-1. **Inter-VLAN-style routing** between two subnets on one router (connected routes)
+1. **Routing between two subnets** on one router (directly connected routes, no static routes needed)
 2. **DHCP server on the router** giving PCs an IP, gateway and DNS server automatically
 3. **DNS server** with A records for two web servers
 4. **HTTP web servers** with custom `index.html` pages
@@ -21,18 +21,12 @@ A two-network lab built in Cisco Packet Tracer as part of the **Cyvero Cyber Sec
 ## Topology
 
 ```
-                    +-------------+
-                    |  Router0    |  Cisco 1841
-                    | (Central)   |
-                    +--fa0/0--fa0/1--+
-                       |         |
-          192.168.10.254         192.168.20.254
-                       |         |
-               +-------+--+   +--+-------+
-               | Switch0  |   | Switch1  |   2950-24
-               +--+-+-+-+-+   +--+-+-+---+
-                  | | | |        | | |
-                PC0 PC1 PC2 PC3  Web1 Web2 DNS
+ PC0   PC1   PC2   PC3              Web Server 1   Web Server 2   DNS Server
+   \    |     |    /                      \             |            /
+        Switch0 (2950-24)                       Switch1 (2950-24)
+              \                                     /
+        fa0/0 (192.168.10.254)       fa0/1 (192.168.20.254)
+                     \_______ Router0 (1841) _______/
 ```
 
 - **Office Network** `192.168.10.0/24`: PC0-PC3 on Switch0 (fa0/1-fa0/4), addresses from DHCP
